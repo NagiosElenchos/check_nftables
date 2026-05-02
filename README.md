@@ -38,6 +38,7 @@ command[check_nftables]=/opt/elenchos/bin/elenchos check:nftables <arguments>
 
 Possible arguments are:
 
+* `--nft[=PATH]` The path to the nft executable. Defaults to `/usr/sbin/nft`.
 * `-w`, `--warning[=WARNING]` The warning level for the number of lines in the ruleset.
 * `-c`, `--critical[=CRITICAL]` The critical level for the number of lines in the ruleset.
 
@@ -46,7 +47,7 @@ Allow Élenchos to list the ruleset of nftables by creating the config file `/et
 ```
 Defaults !requiretty
  
-nrpe ALL = (root) NOPASSWD: /usr/bin/nft list ruleset
+nrpe ALL = (root) NOPASSWD: /usr/sbin/nft list ruleset
 ```
 
 Finally, restart the `nrpe` daemon:
