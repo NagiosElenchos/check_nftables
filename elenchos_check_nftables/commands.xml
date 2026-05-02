@@ -1,0 +1,3 @@
+<commands>
+    <command name="check:nftables">elenchos_check_nftables.CheckNftablesCommand.CheckNftablesCommand</command>
+</commands>
