@@ -13,11 +13,16 @@ class CheckNftablesPlugin(NagiosPlugin):
     """
 
     # ------------------------------------------------------------------------------------------------------------------
-    def __init__(self, warning: int, critical: int):
+    def __init__(self, nft_path: str, warning: int, critical: int):
         """
         Object constructor.
         """
         NagiosPlugin.__init__(self, 'nftables')
+
+        self.__nft_path: str = nft_path
+        """
+        The path to the nft executable.
+        """
 
         self.__warning: int = warning
         """
@@ -30,13 +35,11 @@ class CheckNftablesPlugin(NagiosPlugin):
         """
 
     # ------------------------------------------------------------------------------------------------------------------
-    @staticmethod
-    def __get_stats() -> Tuple[int, int]:
+    def __get_stats(self) -> Tuple[int, int]:
         """
         Counts the number of lines and the number of tables in the ruleset.
         """
-        ruleset = subprocess.check_output('/usr/bin/sudo /usr/bin/nft list ruleset', shell=True, text=True)
-        print(ruleset)
+        ruleset = subprocess.check_output(f'/usr/bin/sudo {self.__nft_path} list ruleset', shell=True, text=True)
         lines = ruleset.split('\n')
         n_lines = len(lines)
         n_tables = 0
