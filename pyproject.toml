@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "elenchos_check_nftables"
-version = "1.1.0"
+version = "1.0.0"
 description = "A Élenchos command for checking the number of lines in the ruleset of nftables."
 authors = ["Set Based IT Consultancy <info@setbased.nl>"]
 license = "MIT"
